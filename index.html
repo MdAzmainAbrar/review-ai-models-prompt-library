@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+        <header class="app-header">
+            <div class="header-row">
+                <h1>Prompt Library</h1>
+                <button id="theme-toggle" type="button" class="theme-toggle-btn" aria-pressed="false">
+                    Light Mode
+                </button>
+            </div>
+            <p>Save and manage your reusable prompts.</p>
+        </header>
+
+
+        <div class="app-layout">
+            <div class="app-content">
+                <section class="panel">
+                    <div class="templates-row">
+                        <button type="button" id="templates-btn" class="utility-btn" aria-expanded="false">📋 Use a Template</button>
+                        <div id="templates-panel" class="templates-panel hidden"></div>
+                    </div>
+                    <form id="prompt-form" class="prompt-form">
+                        <label for="prompt-title">Prompt Title</label>
+                        <input id="prompt-title" name="title" type="text" required maxlength="120"
+                            placeholder="e.g. Blog Post Outline">
+
+
+                        <label for="prompt-model">Model Name</label>
+                        <input id="prompt-model" name="model" type="text" required maxlength="100"
+                            placeholder="e.g. gpt-5.3-codex">
+
+
+                        <label for="prompt-tags">Tags <span class="label-hint">(comma-separated)</span></label>
+                        <input id="prompt-tags" name="tags" type="text"
+                            placeholder="e.g. coding, marketing, summary">
+
+
+                        <label for="prompt-content">Prompt Content</label>
+                        <textarea id="prompt-content" name="content" required rows="6"
+                            placeholder="Write your full prompt here..."></textarea>
+                        <div class="live-counter" id="live-counter" aria-live="polite">0 chars · ~0 tokens</div>
+
+
+                        <button type="submit">Save Prompt</button>
+                    </form>
+                </section>
+
+
+                <section class="saved-section">
+                    <div class="saved-header">
+                        <div>
+                            <h2>Saved Prompts</h2>
+                            <p class="saved-subtitle">Pin up to 3 prompts to keep them first in this list.</p>
+                        </div>
+                        <div class="saved-controls">
+                            <input id="prompt-search" type="search" class="search-input" placeholder="Search prompts…" autocomplete="off" aria-label="Search prompts">
+                            <label class="sort-control" for="rating-sort">
+                                Sort
+                                <select id="rating-sort" name="ratingSort">
+                                    <option value="newest">Newest</option>
+                                    <option value="highest-rated">Highest Rated</option>
+                                </select>
+                            </label>
+                            <button id="export-prompts-btn" type="button" class="utility-btn">Export</button>
+                            <button id="import-prompts-btn" type="button" class="utility-btn">Import</button>
+                            <input id="import-file-input" type="file" accept="application/json" hidden>
+                        </div>
+                    </div>
+                    <div id="tag-filter-bar" class="tag-filter-bar hidden"></div>
+                    <div id="prompt-list" class="prompt-list"></div>
+                </section>
+            </div>
+
+            <aside class="app-sidebar">
+
+                <!-- Live Stats -->
+                <div class="sidebar-card">
+                    <h2 class="sidebar-heading">📊 Library Overview</h2>
+                    <div class="stats-grid" id="sidebar-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-total">0</span>
+                            <span class="stat-label">Prompts</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-pinned">0</span>
+                            <span class="stat-label">Pinned</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-rating">—</span>
+                            <span class="stat-label">Avg Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-uses">0</span>
+                            <span class="stat-label">Total Uses</span>
+                        </div>
+                    </div>
+                    <div class="stat-row" id="stat-model-row">
+                        <span class="stat-row-label">Top Model</span>
+                        <span class="stat-row-value" id="stat-model">—</span>
+                    </div>
+                    <div class="stat-row" id="stat-tags-row">
+                        <span class="stat-row-label">Unique Tags</span>
+                        <span class="stat-row-value" id="stat-tags">0</span>
+                    </div>
+                </div>
+
+                <!-- Compact feature guide -->
+                <div class="sidebar-card">
+                    <h2 class="sidebar-heading">Why Use Prompt Library?</h2>
+                    <p class="sidebar-desc">A private, local-first workspace to save, organise, and reuse your best AI prompts — no account needed.</p>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
